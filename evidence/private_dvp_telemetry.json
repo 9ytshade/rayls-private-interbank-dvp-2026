@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "captured_timestamp_utc": "2026-12-22T10:02:59.887400+00:00",
+    "decimal_precision": 50,
+    "purpose": "Week 5 Q7 Track A: Public EVM balance/transfer exposure vs. Rayls Enygma Public Testnet shielded & DvP contracts"
+  },
+  "public_evm_exposure_baseline": {
+    "rayls_mainnet_72957": {
+      "chain_id": 72957,
+      "rpc_tip": 16972104,
+      "shared_anchor_block": 16972102,
+      "gas_price_gwei_usdr": "48",
+      "transfer_21k_gas_usdr": "0.001008",
+      "explorer_stats": {
+        "total_blocks": "16970533",
+        "total_transactions": "414286",
+        "average_block_time_ms": 1293.0
+      },
+      "nf01_plaintext_exposure": {
+        "address": "0x36f480c489F4cF6AAcF91C7605504a840060e376",
+        "code_bytes": 7395,
+        "runtime_code_sha256": "14f2f23a5e3cd40a32a32b0dada0d25e302f084fdabe9a52fafa3100cc0609d6",
+        "eip1967_implementation_slot": null,
+        "eip1967_admin_slot": null,
+        "decimals": 6,
+        "total_supply_raw": "10000000000000",
+        "total_supply_human": "10000000",
+        "paused": false,
+        "sampled_holder": "0x9B178652F3fC443B0036F35A39B2D3975c3A9e10",
+        "sampled_holder_balance_raw": "0",
+        "sampled_holder_balance_human": "0"
+      },
+      "nf01_mint_tx_evidence": {
+        "tx_hash": "0x6299688efdda42f10e7ea7a446b593f27180f4039f3b40860a39a88fe404db27",
+        "block_number": 12229473,
+        "timestamp": "2026-10-10T13:32:30.000000Z",
+        "plaintext_erc20_transfer_count": 1,
+        "first_transfer_exposed_value_raw": "10000000000000"
+      }
+    },
+    "ethereum_mainnet_dual_rpc": {
+      "rpcs": [
+        "https://ethereum-rpc.publicnode.com",
+        "https://rpc.mevblocker.io"
+      ],
+      "shared_anchor_block": 26685212,
+      "contracts": {
+        "ETH_BUIDL": {
+          "primary": {
+            "address": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+            "code_bytes": 703,
+            "runtime_code_sha256": "c49d9447a1399cb8b9d63b71f10c5b2887914aa6d28836fd1b4a5585bdce7dcb",
+            "eip1967_implementation_slot": null,
+            "eip1967_admin_slot": null,
+            "decimals": 6,
+            "total_supply_raw": "160617407337549",
+            "total_supply_human": "160617407.337549",
+            "paused": null
+          },
+          "secondary_total_supply_raw": "160617407337549",
+          "dual_rpc_total_supply_match": true
+        },
+        "ETH_USDY": {
+          "primary": {
+            "address": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+            "code_bytes": 2079,
+            "runtime_code_sha256": "a4b285e849ddcdb37bfdc39f456a33e8f8718047a16f49f39163c9278c3e3132",
+            "eip1967_implementation_slot": "0xea0f7eebdc2ae40edfe33bf03d332f8a7f617528",
+            "eip1967_admin_slot": "0x3ed61633057da0bc58f84b2b9002845e56f94c19",
+            "decimals": 18,
+            "total_supply_raw": "1097804842914286552238153012",
+            "total_supply_human": "1097804842.914286552238153012",
+            "paused": false
+          },
+          "secondary_total_supply_raw": "1097804842914286552238153012",
+          "dual_rpc_total_supply_match": true
+        }
+      }
+    }
+  },
+  "rayls_testnet_enygma_pilot_7295799": {
+    "maturity_scope": "TESTNET PILOT ONLY - valueless test tokens; Groth16 circuits currently run on BN254 with migration planned for early 2027",
+    "chain_id": 7295799,
+    "rpc_tip": 29722768,
+    "shared_anchor_block": 29722766,
+    "gas_price_gwei_usdr": "48",
+    "explorer_stats": {
+      "total_blocks": "29710627",
+      "total_transactions": "182029",
+      "total_addresses": "13322"
+    },
+    "shared_vault_proxy": {
+      "address": "0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2",
+      "code_bytes": 170,
+      "runtime_code_sha256": "35586a5baa1bc3f3b51ababd9825a2096bc57b5e501b44803469dc1219ee6077",
+      "eip1967_implementation_slot": "0x937471b6acdad0c77d6874d0546d6009e09cd3f0",
+      "eip1967_admin_slot": null
+    },
+    "shared_vault_implementation": {
+      "address": "0x937471b6acdad0c77d6874d0546d6009e09cd3f0",
+      "code_bytes": 22703,
+      "runtime_code_sha256": "4b31257d8bb22e86823003dd2644a5061c768972701d918606a6d300d877071a",
+      "eip1967_implementation_slot": null,
+      "eip1967_admin_slot": null
+    },
+    "enygma_dvp_latest_2026_12_21": {
+      "address": "0xF8B11Cdf9bC48F3308baf2CA8B2e812b8F5c8fD6",
+      "code_bytes": 23235,
+      "runtime_code_sha256": "4097bc8b89b57981f315ada289e89e2801341c09b20d4c40f5ef9564b10bad3d",
+      "eip1967_implementation_slot": null,
+      "eip1967_admin_slot": null,
+      "name": "EnygmaDvp",
+      "compiler_version": "v0.8.28+commit.7893614a",
+      "license_type": "bsl_1_1",
+      "verified_at": "2026-12-21T15:26:07.243140Z",
+      "recent_methods": [
+        {
+          "block": 29600073,
+          "timestamp": "2026-12-21T15:21:30.000000Z",
+          "method": "renounceRole",
+          "tx_hash": "0x5cfdca9f985860b23c19eff6021501397379b74e37f889f99f56b487a41928b2"
+        },
+        {
+          "block": 29600064,
+          "timestamp": "2026-12-21T15:21:25.000000Z",
+          "method": "renounceRole",
+          "tx_hash": "0x48139d055befa7e47b180395ab30c605bfdf4aa23c5b08ed692e317753bc74ae"
+        },
+        {
+          "block": 29600056,
+          "timestamp": "2026-12-21T15:21:20.000000Z",
+          "method": "grantRole",
+          "tx_hash": "0x049387c0e4282a8dfee344c7936d8a76f60983365ed30f336ec241a64338cef2"
+        },
+        {
+          "block": 29600048,
+          "timestamp": "2026-12-21T15:21:16.000000Z",
+          "method": "grantRole",
+          "tx_hash": "0x8b472bfcf081fbf60369b3205bc9fdbbb5819da464faa7427182c0947b22c34a"
+        },
+        {
+          "block": 29599837,
+          "timestamp": "2026-12-21T15:19:20.000000Z",
+          "method": "registerVault",
+          "tx_hash": "0x38eecb3a57ab8d7716edd16ceedf39c7b5dd2a892c72111be0cefcba788594ae"
+        }
+      ]
+    },
+    "enygma_dvp_wired_to_shared_vault": {
+      "address": "0x7eC57A8F97B636a4B54633df826b2A4311018996",
+      "code_bytes": 23235,
+      "runtime_code_sha256": "2b445d89f83f18f7dbb7555f8ecac32cc82b915403ca52a1590a29c2773e42ad",
+      "eip1967_implementation_slot": null,
+      "eip1967_admin_slot": null
+    },
+    "dvp_offer_v2_verifier": {
+      "address": "0x95c1BcD4d9d40bFE39bCECa1F563c2C75458e963",
+      "code_bytes": 4165,
+      "runtime_code_sha256": "12572a336ec20e99a0fa24eb38a9eeff6968efffcfdf0a00c97e1180708c684e",
+      "eip1967_implementation_slot": null,
+      "eip1967_admin_slot": null
+    },
+    "dvp_accept_v2_verifier": {
+      "address": "0x6d1b51d844944074108931D935EB67Af88F99561",
+      "code_bytes": 4048,
+      "runtime_code_sha256": "d7631573516b6fd4ce19e9c0e157c4069e31c5d528786529a30ef9fa12637130",
+      "eip1967_implementation_slot": null,
+      "eip1967_admin_slot": null
+    },
+    "enygma_relay_active": {
+      "address": "0x57029f958917C80Db8cce0ab02d380fE9778B6c3",
+      "name": "EnygmaRelay",
+      "latest_tx_block": 29718633,
+      "latest_tx_timestamp": "2026-12-22T09:25:22.000000Z",
+      "latest_tx_method": "relay"
+    },
+    "live_shielded_transfer_v2": {
+      "tx_hash": "0x57713ea0c434d230468b745a535265aa927e43de3d2fa06f4d3f872836e4cbd4",
+      "block_number": 25683008,
+      "timestamp": "2026-11-26T19:39:50.000000Z",
+      "method_id": "aacd552c",
+      "method": "transferV2",
+      "status": "ok",
+      "plaintext_erc20_token_transfers": null,
+      "fhe_operations_count": 0,
+      "groth16_public_signals_count": 10,
+      "gas_used": 1230740,
+      "gas_price_wei": "48000000000",
+      "chain_receipt_fee_usdr": "0.05907552",
+      "fee_denomination_note": "Chain receipt burns/pays USDr on Rayls Testnet; Enygma Public relayer bills the user's shielded account in test RLS."
+    },
+    "live_encrypted_note_log": {
+      "block_number": 29718633,
+      "block_timestamp": "2026-12-22T09:25:22.000000Z",
+      "tx_hash": "0xcf7a92a97bfd5d4b3f6e07b299d8b058a194beaf4cd5f4990072caff11afc9d5",
+      "vault_id": "2",
+      "commitment": "17934548067514186793504676074538643223736356595285950946440697931743118591032",
+      "ciphertextI_bytes": 1088,
+      "ciphertextII_bytes": 108,
+      "matches_fips203_mlkem768_ct_len_1088": true,
+      "scope_limit": "Observing a 1,088-byte ML-KEM-768 ciphertext and 108-byte payload proves encrypted payload emission on-chain, not independent auditor decryption."
+    }
+  }
+}

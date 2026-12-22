@@ -1,0 +1,901 @@
+{
+  "generated_at_utc": "2026-12-21T18:04:31.974418+00:00",
+  "track": "Track B - Local Foundry Private Interbank DvP Counterfactual Checks",
+  "scope_disclaimer": "These are local Foundry contract checks executed against unmodified upstream raylsnetwork/rayls-sovereign-contracts at commit ed8863885c8ed5d5d317d47a34c063907192687a. They verify Solidity state transitions, Baby Jubjub Pedersen commitment conservation, nullifier replay guards, withdraw payment binding, freeze controls, and DvP swap lifecycle semantics locally with stub verifiers. They are not a third-party security audit, do not prove Groth16 circuit soundness or zero-knowledge privacy, and do not represent live production bank validator telemetry.",
+  "pinned_upstream_commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+  "custom_test_sha256": "be872543e187871e2fd4440194c1d91d12de4d3f1cedf9fbd6bce13d1a02d5fc",
+  "toolchain": {
+    "forge_version": "forge Version: 1.8.6",
+    "cast_version": "cast Version: 1.8.6"
+  },
+  "summary": {
+    "suites_executed": 15,
+    "total_passed": 134,
+    "total_failed": 0,
+    "total_skipped": 0
+  },
+  "custom_error_selectors": {
+    "EnygmaDvpIntegration__PaymentCommitmentMismatch()": "0x02fe17ca",
+    "EnygmaDvpIntegration__ZeroPaymentCommitment()": "0x7f48669a",
+    "EnygmaDvpIntegration__ZeroHashCommitment()": "0x32a955e6",
+    "EnygmaDvpIntegration__EmptyPublicSignals()": "0xf031642f",
+    "EnygmaDvpIntegration__TokenFrozen()": "0x8a432372",
+    "EnygmaDvpIntegration__UnsupportedK(uint8)": "0x10e70254",
+    "EnygmaDvpIntegration__VerifierNotSet(uint8)": "0x9a38e1e7",
+    "EnygmaDvpIntegration__InvalidPublicSignalLength(uint256)": "0x81d8459e",
+    "Dvp__SwapAlreadyExists()": "0x30c445f3",
+    "Dvp__SwapNotFound()": "0xa008ac16",
+    "Dvp__SwapNotPending()": "0x3c7e4d2a",
+    "Dvp__SwapNotExpired()": "0x55803c37",
+    "Dvp__InvalidPassphrase()": "0xfabdd3b4",
+    "Dvp__InvalidRevertCommitment()": "0x45aaba90"
+  },
+  "suites": {
+    "PrivateInterbankDvpChecks_Custom": {
+      "exit_code": 0,
+      "path": "src/test/unit/security/PrivateInterbankDvpChecks.t.sol",
+      "contracts": {
+        "src/test/unit/security/PrivateInterbankDvpChecks.t.sol:PrivateInterbankDvpChecks": {
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_01_EnygmaV1_PedersenBalanceHidingAndHomomorphicConservation()": {
+              "status": "Success",
+              "gas": 4571352,
+              "reason": null
+            },
+            "test_02_EnygmaV1_GuardOffVsOn_NullifierReplayProtection()": {
+              "status": "Success",
+              "gas": 1298834,
+              "reason": null
+            },
+            "test_03_EnygmaDvpIntegration_GuardOffVsOn_WithdrawBindingAndFreeze()": {
+              "status": "Success",
+              "gas": 3602580,
+              "reason": null
+            },
+            "test_04_Dvp_AtomicSwapLifecycleAndStallRecovery()": {
+              "status": "Success",
+              "gas": 17793584,
+              "reason": null
+            },
+            "test_05_EnygmaDvpIntegration_VerifierLayoutAndKBounds()": {
+              "status": "Success",
+              "gas": 3894647,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "EnygmaV1_NullifierReplay": {
+      "exit_code": 0,
+      "path": "src/test/unit/security/EnygmaV1_NullifierReplay.t.sol",
+      "contracts": {
+        "src/test/unit/security/EnygmaV1_NullifierReplay.t.sol:EnygmaV1NullifierReplayTest": {
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_burnAmountAboveScalarOrder_revertsWithCorrectMessage()": {
+              "status": "Success",
+              "gas": 191133,
+              "reason": null
+            },
+            "test_consumedNullifiersLedger_catchesReuseWithMismatchedBlock()": {
+              "status": "Success",
+              "gas": 942264,
+              "reason": null
+            },
+            "test_dvpPath_duplicateNullifier_rejectedByChokepointGuard()": {
+              "status": "Success",
+              "gas": 546730,
+              "reason": null
+            },
+            "test_encryptedMessagesLengthMismatch_revertsExplicitly()": {
+              "status": "Success",
+              "gas": 466978,
+              "reason": null
+            },
+            "test_nullifierConsumed_eventEmitted()": {
+              "status": "Success",
+              "gas": 464814,
+              "reason": null
+            },
+            "test_realReplay_rejectedByBlockNumberMonotonicity()": {
+              "status": "Success",
+              "gas": 925477,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "EnygmaDvpIntegration_WithdrawBinding": {
+      "exit_code": 0,
+      "path": "src/test/unit/enygma/EnygmaDvpIntegration_WithdrawBinding.t.sol",
+      "contracts": {
+        "src/test/unit/enygma/EnygmaDvpIntegration_WithdrawBinding.t.sol:EnygmaDvpIntegrationWithdrawBindingTest": {
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "testFuzz_SECURITY_withdrawFromDvp_mismatchedPaymentCommitment_reverts(uint256,uint256)": {
+              "status": "Success",
+              "gas": null,
+              "reason": null
+            },
+            "testFuzz_withdrawFromDvp_matchingPaymentCommitment_succeeds(uint256)": {
+              "status": "Success",
+              "gas": null,
+              "reason": null
+            },
+            "test_SECURITY_withdrawFromDvp_changeOutputAsPayment_reverts()": {
+              "status": "Success",
+              "gas": 67655,
+              "reason": null
+            },
+            "test_SECURITY_withdrawFromDvp_emptyProofSignals_reverts()": {
+              "status": "Success",
+              "gas": 61194,
+              "reason": null
+            },
+            "test_SECURITY_withdrawFromDvp_otherPaymentCommitment_reverts()": {
+              "status": "Success",
+              "gas": 67639,
+              "reason": null
+            },
+            "test_SECURITY_withdrawFromDvp_receiptWithoutOutputs_reverts()": {
+              "status": "Success",
+              "gas": 66423,
+              "reason": null
+            },
+            "test_SECURITY_withdrawFromDvp_zeroPaymentCommitment_reverts()": {
+              "status": "Success",
+              "gas": 67311,
+              "reason": null
+            },
+            "test_withdrawFromDvp_matchingPaymentCommitment_succeeds()": {
+              "status": "Success",
+              "gas": 133656,
+              "reason": null
+            },
+            "test_withdrawFromDvp_oldPublicSignalLayout_reverts()": {
+              "status": "Success",
+              "gas": 82593,
+              "reason": null
+            },
+            "test_withdrawFromDvp_onlyPaymentCommitmentSignal_reverts()": {
+              "status": "Success",
+              "gas": 69327,
+              "reason": null
+            },
+            "test_withdrawFromDvp_singleOutputReceipt_succeeds()": {
+              "status": "Success",
+              "gas": 113505,
+              "reason": null
+            },
+            "test_withdrawFromDvp_tokenFrozen_reverts()": {
+              "status": "Success",
+              "gas": 70426,
+              "reason": null
+            },
+            "test_withdrawFromDvp_unconfigured_revertsBeforeVerifier()": {
+              "status": "Success",
+              "gas": 2926101,
+              "reason": null
+            },
+            "test_withdrawFromDvp_verifierNotSet_reverts()": {
+              "status": "Success",
+              "gas": 97673,
+              "reason": null
+            },
+            "test_withdrawFromDvp_verifierRejects_reverts()": {
+              "status": "Success",
+              "gas": 102701,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "EnygmaDvpIntegration_DepositInput": {
+      "exit_code": 0,
+      "path": "src/test/unit/enygma/EnygmaDvpIntegration_DepositInput.t.sol",
+      "contracts": {
+        "src/test/unit/enygma/EnygmaDvpIntegration_DepositInput.t.sol:EnygmaDvpIntegrationDepositInputTest": {
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_SECURITY_depositToDvp_zeroHashCommitment_reverts()": {
+              "status": "Success",
+              "gas": 57659,
+              "reason": null
+            },
+            "test_depositToDvp_emptyProofSignals_reverts()": {
+              "status": "Success",
+              "gas": 51789,
+              "reason": null
+            },
+            "test_depositToDvp_onlyHashCommitmentSignal_reverts()": {
+              "status": "Success",
+              "gas": 59796,
+              "reason": null
+            },
+            "test_depositToDvp_tokenFrozen_reverts()": {
+              "status": "Success",
+              "gas": 60662,
+              "reason": null
+            },
+            "test_depositToDvp_unconfigured_revertsBeforeVerifier()": {
+              "status": "Success",
+              "gas": 2916571,
+              "reason": null
+            },
+            "test_depositToDvp_validProof_succeeds()": {
+              "status": "Success",
+              "gas": 116346,
+              "reason": null
+            },
+            "test_depositToDvp_wrongPublicSignalLayout_reverts()": {
+              "status": "Success",
+              "gas": 72534,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "EnygmaDvpIntegration_ConsolidateFunds": {
+      "exit_code": 0,
+      "path": "src/test/unit/enygma/EnygmaDvpIntegration_ConsolidateFunds.t.sol",
+      "contracts": {
+        "src/test/unit/enygma/EnygmaDvpIntegration_ConsolidateFunds.t.sol:EnygmaDvpIntegrationConsolidateFundsTest": {
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_SECURITY_consolidateFunds_reentry_reverts()": {
+              "status": "Success",
+              "gas": 3498268,
+              "reason": null
+            },
+            "test_SECURITY_consolidateFunds_tokenFrozen_reverts()": {
+              "status": "Success",
+              "gas": 58523,
+              "reason": null
+            },
+            "test_consolidateFunds_anyCaller_forwardsToDvp()": {
+              "status": "Success",
+              "gas": 84938,
+              "reason": null
+            },
+            "test_consolidateFunds_dvpReturnsFalse_reverts()": {
+              "status": "Success",
+              "gas": 64524,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "EnygmaDvpIntegration_VerifierAbi": {
+      "exit_code": 0,
+      "path": "src/test/unit/enygma/EnygmaDvpIntegration_VerifierAbi.t.sol",
+      "contracts": {
+        "src/test/unit/enygma/EnygmaDvpIntegration_VerifierAbi.t.sol:EnygmaDvpIntegrationVerifierAbiTest": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_depositAndWithdrawVerifiers_shareSelectorPerK()": {
+              "status": "Success",
+              "gas": 613,
+              "reason": null
+            },
+            "test_withdrawVerifiers_use8kPlus3SignalArrays()": {
+              "status": "Success",
+              "gas": 11916,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "EnygmaDvpIntegration_AccessControl": {
+      "exit_code": 0,
+      "path": "src/test/unit/enygma/EnygmaDvpIntegration_AccessControl.t.sol",
+      "contracts": {
+        "src/test/unit/enygma/EnygmaDvpIntegration_AccessControl.t.sol:EnygmaDvpIntegrationAccessControlTest": {
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "testFuzz_addVerifiers_unsupportedK_reverts(uint8)": {
+              "status": "Success",
+              "gas": null,
+              "reason": null
+            },
+            "test_SECURITY_addDepositToDvpVerifier_attackerReverts()": {
+              "status": "Success",
+              "gas": 32643,
+              "reason": null
+            },
+            "test_SECURITY_addDepositToDvpVerifier_overwriteReverts()": {
+              "status": "Success",
+              "gas": 83485,
+              "reason": null
+            },
+            "test_SECURITY_addDvp_attackerReverts()": {
+              "status": "Success",
+              "gas": 32429,
+              "reason": null
+            },
+            "test_SECURITY_addDvp_overwriteReverts()": {
+              "status": "Success",
+              "gas": 82656,
+              "reason": null
+            },
+            "test_SECURITY_addWithdrawFromDvpVerifier_attackerReverts()": {
+              "status": "Success",
+              "gas": 32664,
+              "reason": null
+            },
+            "test_SECURITY_addWithdrawFromDvpVerifier_overwriteReverts()": {
+              "status": "Success",
+              "gas": 83495,
+              "reason": null
+            },
+            "test_SECURITY_fullFrontRunAttack_allRevert()": {
+              "status": "Success",
+              "gas": 106427,
+              "reason": null
+            },
+            "test_SECURITY_setVaultId_attackerReverts()": {
+              "status": "Success",
+              "gas": 32513,
+              "reason": null
+            },
+            "test_addDepositToDvpVerifier_zeroAddress_reverts()": {
+              "status": "Success",
+              "gas": 32763,
+              "reason": null
+            },
+            "test_addDvp_zeroAddress_reverts()": {
+              "status": "Success",
+              "gas": 32551,
+              "reason": null
+            },
+            "test_addWithdrawFromDvpVerifier_zeroAddress_reverts()": {
+              "status": "Success",
+              "gas": 32806,
+              "reason": null
+            },
+            "test_constructor_zeroEnygma_reverts()": {
+              "status": "Success",
+              "gas": 316414,
+              "reason": null
+            },
+            "test_constructor_zeroFactory_reverts()": {
+              "status": "Success",
+              "gas": 316375,
+              "reason": null
+            },
+            "test_factory_canAddDepositToDvpVerifier()": {
+              "status": "Success",
+              "gas": 59628,
+              "reason": null
+            },
+            "test_factory_canAddDvp()": {
+              "status": "Success",
+              "gas": 60479,
+              "reason": null
+            },
+            "test_factory_canAddWithdrawFromDvpVerifier()": {
+              "status": "Success",
+              "gas": 59444,
+              "reason": null
+            },
+            "test_factory_canConfigureAll()": {
+              "status": "Success",
+              "gas": 220109,
+              "reason": null
+            },
+            "test_factory_canSetVaultId()": {
+              "status": "Success",
+              "gas": 59954,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "RaylsEnygmaHandler_Idempotency": {
+      "exit_code": 0,
+      "path": "src/test/unit/enygma/RaylsEnygmaHandler_Idempotency.t.sol",
+      "contracts": {
+        "src/test/unit/enygma/RaylsEnygmaHandler_Idempotency.t.sol:RaylsEnygmaHandlerIdempotencyTest": {
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "testCrossBurn_userBlob_burnsEveryCall()": {
+              "status": "Success",
+              "gas": 398967,
+              "reason": null
+            },
+            "testCrossBurn_userBlob_revertsForNonRelayer()": {
+              "status": "Success",
+              "gas": 226970,
+              "reason": null
+            },
+            "testCrossBurn_userBlob_revertsOnZeroAmount()": {
+              "status": "Success",
+              "gas": 78955,
+              "reason": null
+            },
+            "testCrossMintStandard_newRefId_mintsNormally()": {
+              "status": "Success",
+              "gas": 299154,
+              "reason": null
+            },
+            "testCrossMintStandard_refIdAlreadyReverted_isNoOp()": {
+              "status": "Success",
+              "gas": 272968,
+              "reason": null
+            },
+            "testCrossMintStandard_secondCallSameRefId_isNoOp()": {
+              "status": "Success",
+              "gas": 273545,
+              "reason": null
+            },
+            "testCrossMintStandard_setsReferenceIdStatusReceived()": {
+              "status": "Success",
+              "gas": 168943,
+              "reason": null
+            },
+            "testCrossMint_userBlob_mintsEveryCall()": {
+              "status": "Success",
+              "gas": 278627,
+              "reason": null
+            },
+            "testCrossMint_userBlob_revertsForNonRelayer()": {
+              "status": "Success",
+              "gas": 70230,
+              "reason": null
+            },
+            "testCrossMint_userBlob_revertsOnZeroAmount()": {
+              "status": "Success",
+              "gas": 78670,
+              "reason": null
+            },
+            "testCrossRevertMint_refIdAlreadyReceived_isNoOp()": {
+              "status": "Success",
+              "gas": 274015,
+              "reason": null
+            },
+            "testCrossRevertMint_secondCallSameRefId_isNoOp()": {
+              "status": "Success",
+              "gas": 278465,
+              "reason": null
+            },
+            "testCrossTransferRevertBatch_secondCallSameRefId_isNoOp()": {
+              "status": "Success",
+              "gas": 229114,
+              "reason": null
+            },
+            "testReferenceIdStatus_REVERTED_isReadable()": {
+              "status": "Success",
+              "gas": 188603,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "RaylsEnygmaHandler_ZeroAmount": {
+      "exit_code": 0,
+      "path": "src/test/unit/enygma/RaylsEnygmaHandler_ZeroAmount.t.sol",
+      "contracts": {
+        "src/test/unit/enygma/RaylsEnygmaHandler_ZeroAmount.t.sol:RaylsEnygmaHandlerZeroAmountTest": {
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_burn_validAmount_succeeds()": {
+              "status": "Success",
+              "gas": 189005,
+              "reason": null
+            },
+            "test_burn_zeroAmount_reverts()": {
+              "status": "Success",
+              "gas": 177480,
+              "reason": null
+            },
+            "test_callWithdrawFromDvp_zeroAmount_reverts()": {
+              "status": "Success",
+              "gas": 49785,
+              "reason": null
+            },
+            "test_constructor_invalidDecimals_reverts()": {
+              "status": "Success",
+              "gas": 542323,
+              "reason": null
+            },
+            "test_decimals_returns18()": {
+              "status": "Success",
+              "gas": 7906,
+              "reason": null
+            },
+            "test_depositToDvp_zeroAmount_succeeds()": {
+              "status": "Success",
+              "gas": 90234,
+              "reason": null
+            },
+            "test_mint_oneWei_succeeds()": {
+              "status": "Success",
+              "gas": 121370,
+              "reason": null
+            },
+            "test_mint_validAmount_succeeds()": {
+              "status": "Success",
+              "gas": 121574,
+              "reason": null
+            },
+            "test_mint_zeroAmount_reverts()": {
+              "status": "Success",
+              "gas": 66043,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "EnygmaFactorySettings_AccessControl": {
+      "exit_code": 0,
+      "path": "src/test/unit/enygma/EnygmaFactorySettings_AccessControl.t.sol",
+      "contracts": {
+        "src/test/unit/enygma/EnygmaFactorySettings_AccessControl.t.sol:EnygmaFactorySettingsAccessControlTest": {
+          "passed": 23,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_admin_canCallSetAllVerifiers()": {
+              "status": "Success",
+              "gas": 321692,
+              "reason": null
+            },
+            "test_admin_canCallSetDepositToDvpVerifierk2()": {
+              "status": "Success",
+              "gas": 72857,
+              "reason": null
+            },
+            "test_admin_canCallSetDvpAddress()": {
+              "status": "Success",
+              "gas": 55756,
+              "reason": null
+            },
+            "test_attackScenario_batchReplaceAllVerifiers()": {
+              "status": "Success",
+              "gas": 80235,
+              "reason": null
+            },
+            "test_attackScenario_hijackDvpAddress()": {
+              "status": "Success",
+              "gas": 73506,
+              "reason": null
+            },
+            "test_attackScenario_hijackDvpTeleportAddress()": {
+              "status": "Success",
+              "gas": 73464,
+              "reason": null
+            },
+            "test_attackScenario_hijackPoseidonWrapper()": {
+              "status": "Success",
+              "gas": 73329,
+              "reason": null
+            },
+            "test_attackScenario_replaceDepositVerifier()": {
+              "status": "Success",
+              "gas": 73474,
+              "reason": null
+            },
+            "test_authorityIsSetCorrectly()": {
+              "status": "Success",
+              "gas": 10074,
+              "reason": null
+            },
+            "test_setAllVerifiers_hasAccessControl()": {
+              "status": "Success",
+              "gas": 69463,
+              "reason": null
+            },
+            "test_setDepositToDvpVerifierk2_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62904,
+              "reason": null
+            },
+            "test_setDepositToDvpVerifierk3_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62907,
+              "reason": null
+            },
+            "test_setDepositToDvpVerifierk4_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62709,
+              "reason": null
+            },
+            "test_setDepositToDvpVerifierk5_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62882,
+              "reason": null
+            },
+            "test_setDepositToDvpVerifierk6_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62751,
+              "reason": null
+            },
+            "test_setDvpAddress_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62838,
+              "reason": null
+            },
+            "test_setDvpTeleportAddress_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62752,
+              "reason": null
+            },
+            "test_setPoseidonWrapperAddress_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62705,
+              "reason": null
+            },
+            "test_setWithdrawFromDvpVerifierk2_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62929,
+              "reason": null
+            },
+            "test_setWithdrawFromDvpVerifierk3_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62838,
+              "reason": null
+            },
+            "test_setWithdrawFromDvpVerifierk4_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62729,
+              "reason": null
+            },
+            "test_setWithdrawFromDvpVerifierk5_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62904,
+              "reason": null
+            },
+            "test_setWithdrawFromDvpVerifierk6_hasAccessControl()": {
+              "status": "Success",
+              "gas": 62705,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "EnygmaTeleport_AccessControl": {
+      "exit_code": 0,
+      "path": "src/test/unit/enygma/EnygmaTeleport_AccessControl.t.sol",
+      "contracts": {
+        "src/test/unit/enygma/EnygmaTeleport_AccessControl.t.sol:EnygmaTeleportAccessControlTest": {
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_SECURITY_enygmaDvpBalanceUpdated_blocksAttacker()": {
+              "status": "Success",
+              "gas": 63735,
+              "reason": null
+            },
+            "test_authorizedEnygmaV1_canCallEnygmaDvpBalanceUpdated()": {
+              "status": "Success",
+              "gas": 67851,
+              "reason": null
+            },
+            "test_authorizedEnygmaV1_emitsEvent()": {
+              "status": "Success",
+              "gas": 70331,
+              "reason": null
+            },
+            "test_enygmaDvpBalanceUpdated_blocksOwner()": {
+              "status": "Success",
+              "gas": 54433,
+              "reason": null
+            },
+            "test_enygmaDvpBalanceUpdated_blocksRandomEOA()": {
+              "status": "Success",
+              "gas": 63226,
+              "reason": null
+            },
+            "test_enygmaDvpBalanceUpdated_blocksRelayer()": {
+              "status": "Success",
+              "gas": 66811,
+              "reason": null
+            },
+            "test_enygmaSupplyUpdated_blocksAttacker()": {
+              "status": "Success",
+              "gas": 56162,
+              "reason": null
+            },
+            "test_enygmaTransferCompleted_allowsRelayer()": {
+              "status": "Success",
+              "gas": 67639,
+              "reason": null
+            },
+            "test_enygmaTransferCompleted_blocksAttacker()": {
+              "status": "Success",
+              "gas": 63624,
+              "reason": null
+            },
+            "test_finalizeBalances_blocksAttacker()": {
+              "status": "Success",
+              "gas": 56307,
+              "reason": null
+            },
+            "test_revokedEnygmaV1_isBlocked()": {
+              "status": "Success",
+              "gas": 128541,
+              "reason": null
+            },
+            "test_transfer_blocksAttacker()": {
+              "status": "Success",
+              "gas": 65994,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "Dvp_CheckAndRegisterChallenge_AccessControl": {
+      "exit_code": 0,
+      "path": "src/test/unit/atomic/Dvp_CheckAndRegisterChallenge_AccessControl.t.sol",
+      "contracts": {
+        "src/test/unit/atomic/Dvp_CheckAndRegisterChallenge_AccessControl.t.sol:DvpCheckAndRegisterChallengeAccessControlTest": {
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_SECURITY_checkAndRegisterChallenge_attackerBlocked()": {
+              "status": "Success",
+              "gas": 63108,
+              "reason": null
+            },
+            "test_SECURITY_checkAndRegisterChallenge_ownerRoleBlocked()": {
+              "status": "Success",
+              "gas": 62691,
+              "reason": null
+            },
+            "test_SECURITY_checkAndRegisterChallenge_randomEOABlocked()": {
+              "status": "Success",
+              "gas": 62566,
+              "reason": null
+            },
+            "test_SECURITY_dosAttackScenarioPrevented()": {
+              "status": "Success",
+              "gas": 144859,
+              "reason": null
+            },
+            "test_authorizedVault_canRegisterChallenge()": {
+              "status": "Success",
+              "gas": 88102,
+              "reason": null
+            },
+            "test_authorizedVault_duplicateChallengeReverts()": {
+              "status": "Success",
+              "gas": 147694,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "Dvp_MixFundsERC1155_AccessControl": {
+      "exit_code": 0,
+      "path": "src/test/unit/atomic/Dvp_MixFundsERC1155_AccessControl.t.sol",
+      "contracts": {
+        "src/test/unit/atomic/Dvp_MixFundsERC1155_AccessControl.t.sol:DvpMixFundsERC1155AccessControlTest": {
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_architecturalDifference_mixFunds_vs_mixFundsERC1155()": {
+              "status": "Success",
+              "gas": 112219,
+              "reason": null
+            },
+            "test_mixFundsERC1155_anyCallerPassesAccessControl()": {
+              "status": "Success",
+              "gas": 49301,
+              "reason": null
+            },
+            "test_mixFundsERC1155_randomEOAPassesAccessControl()": {
+              "status": "Success",
+              "gas": 48848,
+              "reason": null
+            },
+            "test_mixFunds_stillRequiresEnygmaRole()": {
+              "status": "Success",
+              "gas": 73011,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "Dvp_RegisterBroker_AccessControl": {
+      "exit_code": 0,
+      "path": "src/test/unit/atomic/Dvp_RegisterBroker_AccessControl.t.sol",
+      "contracts": {
+        "src/test/unit/atomic/Dvp_RegisterBroker_AccessControl.t.sol:Dvp_RegisterBroker_AccessControlTest": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_registerBroker_mustRevertForUnauthorizedCaller()": {
+              "status": "Success",
+              "gas": 73869,
+              "reason": null
+            },
+            "test_registerBroker_ownerPassesAccessControl()": {
+              "status": "Success",
+              "gas": 65157,
+              "reason": null
+            }
+          }
+        }
+      }
+    },
+    "F17_Dvp_GlobalRoleGrant_CrossContractLeak": {
+      "exit_code": 0,
+      "path": "src/test/unit/security/F17_Dvp_GlobalRoleGrant_CrossContractLeak.t.sol",
+      "contracts": {
+        "src/test/unit/security/F17_Dvp_GlobalRoleGrant_CrossContractLeak.t.sol:F17_Dvp_GlobalRoleGrant_CrossContractLeak": {
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0,
+          "tests": {
+            "test_F17_COIN_VAULT_stays_global_by_design()": {
+              "status": "Success",
+              "gas": 464284,
+              "reason": null
+            },
+            "test_F17_baseline_admin_can_add_integration()": {
+              "status": "Success",
+              "gas": 208470,
+              "reason": null
+            },
+            "test_F17_baseline_canCall_attacker_victims_false()": {
+              "status": "Success",
+              "gas": 72811,
+              "reason": null
+            },
+            "test_F17_exploit_ENYGMA_CREATOR_leaks_to_EnygmaFactoryVictim()": {
+              "status": "Success",
+              "gas": 280832,
+              "reason": null
+            },
+            "test_F17_exploit_attacker_calls_victim_restricted_function()": {
+              "status": "Success",
+              "gas": 280347,
+              "reason": null
+            },
+            "test_F17_postfix_intended_path_still_works()": {
+              "status": "Success",
+              "gas": 323742,
+              "reason": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "custom_suite_trace": "No files changed, compilation skipped\n\nRan 5 tests for src/test/unit/security/PrivateInterbankDvpChecks.t.sol:PrivateInterbankDvpChecks\n[PASS] test_01_EnygmaV1_PedersenBalanceHidingAndHomomorphicConservation() (gas: 4571352)\n[PASS] test_02_EnygmaV1_GuardOffVsOn_NullifierReplayProtection() (gas: 1298834)\n[PASS] test_03_EnygmaDvpIntegration_GuardOffVsOn_WithdrawBindingAndFreeze() (gas: 3602580)\n[PASS] test_04_Dvp_AtomicSwapLifecycleAndStallRecovery() (gas: 17793584)\n[PASS] test_05_EnygmaDvpIntegration_VerifierLayoutAndKBounds() (gas: 3894647)\nSuite result: ok. 5 passed; 0 failed; 0 skipped; finished in 345.54ms (492.42ms CPU time)\n\nRan 1 test suite in 347.83ms (345.54ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)\n"
+}

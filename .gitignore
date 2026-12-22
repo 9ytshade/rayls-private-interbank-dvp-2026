@@ -1,0 +1,21 @@
+# Local staging, editorial drafts, scripts, audio, and private assets (kept out of public GitHub repo)
+PHASE_1_*
+MEDIUM_MAIN_*
+X_QUICK_TAKE_*
+VOICEOVER_RECORDING_SCRIPT.md
+PUBLISH_READY_*
+scripts/
+data/
+assets/audio/
+assets/voiceover.mp3
+assets/voiceover_raw.*
+assets/avatar_poses/
+assets/peer_logos/
+assets/ai_clips/
+assets/cards/
+scratch/
+*.wav
+*.tmp
+__pycache__/
+.DS_Store
+Thumbs.db

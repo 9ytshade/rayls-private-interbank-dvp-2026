@@ -1,0 +1,79 @@
+1
+00:00:00,880 --> 00:00:06,160
+How can two banks settle tokenized assets on-chain without revealing their balances to each other?
+
+2
+00:00:06,160 --> 00:00:09,560
+Public ERC-20 transfers expose every reserve.
+
+3
+00:00:09,560 --> 00:00:13,200
+In bilateral swaps, banks share trade terms, not total balances.
+
+4
+00:00:14,120 --> 00:00:16,160
+Institutions use six models.
+
+5
+00:00:16,160 --> 00:00:18,760
+Canton partitions Daml views by stakeholder.
+
+6
+00:00:18,760 --> 00:00:21,800
+Besu with Paladin runs sidecar privacy domains.
+
+7
+00:00:21,800 --> 00:00:25,320
+ZKsync Prividium gates Validium RPCs with Ethereum proofs.
+
+8
+00:00:25,760 --> 00:00:29,680
+Zama uses FHE under draft ERC-7984.
+
+9
+00:00:29,680 --> 00:00:34,840
+Aztec uses non-EVM Noir notes, and Chainlink runs hardware enclaves.
+
+10
+00:00:34,840 --> 00:00:37,200
+Rayls uses modular EVM without FHE.
+
+11
+00:00:37,960 --> 00:00:41,000
+Each bank keeps Rayls Sovereign behind its firewall.
+
+12
+00:00:41,000 --> 00:00:45,480
+Cross-bank cash uses Baby Jubjub Pedersen commitments, and atomic swaps clear in
+
+13
+00:00:45,480 --> 00:00:48,800
+Poseidon UTXO vaults with ML-KEM-768 encryption.
+
+14
+00:00:49,620 --> 00:00:52,660
+Privacy stays shielded from the public, not from the auditor.
+
+15
+00:00:52,660 --> 00:00:55,740
+Check docs.rayls.com for view-key scope.
+
+16
+00:00:55,740 --> 00:01:01,740
+On Chain 7295799, where Enygma Public is currently a testnet pilot, live logs emit a
+
+17
+00:01:01,740 --> 00:01:08,100
+1,088-byte ML-KEM-768 ciphertext with zero plaintext transfers, before a planned early
+
+18
+00:01:08,100 --> 00:01:10,260
+2027 BN254 migration.
+
+19
+00:01:10,980 --> 00:01:13,940
+Locally, 134 Foundry tests passed.
+
+20
+00:01:13,940 --> 00:01:15,420
+Use the Medium and GitHub links below.
