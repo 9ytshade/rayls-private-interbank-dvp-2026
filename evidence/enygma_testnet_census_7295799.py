@@ -2,7 +2,8 @@
 """Week 5 Track A Upgrade: Live Rayls Testnet (Chain 7295799) Enygma Public Activity Census.
 
 Read-only census querying testnet-rpc.rayls.com and testnet-explorer.rayls.com/api/v2
-across SharedVaultProxy, EnygmaRelay, and EnygmaDvp contracts.
+across SharedVaultProxy, EnygmaRelay, RelayedPrivateSwaps (active Enygma Public wallet DvP),
+and separate unused EnygmaDvp deployments.
 Explicit scope: Enygma Public on Chain 7295799 is currently a testnet pilot using valueless test tokens.
 """
 
@@ -34,13 +35,14 @@ OUT_JSON = ROOT / "enygma_testnet_census_7295799.json"
 
 RPC_URL = "https://testnet-rpc.rayls.com"
 API_BASE = "https://testnet-explorer.rayls.com/api/v2"
-UA = "Rayls-Week5-Census/1.0"
+UA = "Rayls-Week5-Census/1.1"
 
 CONTRACTS = {
     "SharedVaultProxy": "0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2",
     "EnygmaRelay": "0x57029f958917C80Db8cce0ab02d380fE9778B6c3",
-    "EnygmaDvp_verified": "0xF8B11Cdf9bC48F3308baf2CA8B2e812b8F5c8fD6",
-    "EnygmaDvp_wired": "0x7eC57A8F97B636a4B54633df826b2A4311018996",
+    "RelayedPrivateSwaps": "0x6980b68Ba0e43636dEcA7335360A8c2915acdd40",
+    "EnygmaDvp_separate_dec21": "0xF8B11Cdf9bC48F3308baf2CA8B2e812b8F5c8fD6",
+    "EnygmaDvp_separate_oct28": "0x7eC57A8F97B636a4B54633df826b2A4311018996",
 }
 
 
@@ -61,7 +63,7 @@ def rpc_call(method: str, params: list[Any]) -> Any:
     return r["result"]
 
 
-def fetch_paginated_items(base_url: str, max_pages: int = 8) -> tuple[list[dict[str, Any]], bool]:
+def fetch_paginated_items(base_url: str, max_pages: int = 12) -> tuple[list[dict[str, Any]], bool]:
     items: list[dict[str, Any]] = []
     next_params: dict[str, Any] | None = None
     truncated = False
@@ -91,8 +93,7 @@ def hex_byte_len(val: str) -> int:
 
 def run_census() -> dict[str, Any]:
     now_utc = datetime.now(timezone.utc).isoformat()
-    tip_hex = rpc_call("eth_blockNumber", [])
-    tip_block = int(tip_hex, 16)
+    tip_block = int(rpc_call("eth_blockNumber", []), 16)
     chain_id = int(rpc_call("eth_chainId", []), 16)
 
     contract_counters: dict[str, Any] = {}
@@ -106,10 +107,9 @@ def run_census() -> dict[str, Any]:
             "transactions_count": int(counters.get("transactions_count") or 0),
             "token_transfers_count": int(counters.get("token_transfers_count") or 0),
             "gas_usage_count": str(counters.get("gas_usage_count") or "0"),
-            "validations_count": int(counters.get("validations_count") or 0),
         }
 
-    # Census 1: SharedVaultProxy recent logs (up to 6 pages = up to 300 logs)
+    # Census 1: SharedVaultProxy recent logs (6 pages = up to 300 logs)
     vault_addr = CONTRACTS["SharedVaultProxy"]
     vault_logs, logs_truncated = fetch_paginated_items(f"{API_BASE}/addresses/{vault_addr}/logs", max_pages=6)
     event_counts: Counter[str] = Counter()
@@ -149,7 +149,46 @@ def run_census() -> dict[str, Any]:
     total_enc_notes = sum(enc_note_c1_lens.values())
     fips203_1088_matches = enc_note_c1_lens.get(1088, 0)
 
-    # Census 2: EnygmaRelay method & status census (up to 4 pages = up to 200 txs)
+    # Census 2: RelayedPrivateSwaps (0x6980...dd40) - ACTIVE Enygma Public wallet DvP contract!
+    rps_addr = CONTRACTS["RelayedPrivateSwaps"]
+    rps_logs, rps_truncated = fetch_paginated_items(f"{API_BASE}/addresses/{rps_addr}/logs", max_pages=16)
+    rps_events: Counter[str] = Counter()
+    rps_samples: dict[str, dict[str, Any]] = {}
+    rps_bmin: int | None = None
+    rps_bmax: int | None = None
+    rps_enc_c1_lens: Counter[int] = Counter()
+    rps_enc_c2_lens: Counter[int] = Counter()
+
+    for lg in rps_logs:
+        bn = lg.get("block_number")
+        if isinstance(bn, int):
+            rps_bmin = bn if rps_bmin is None else min(rps_bmin, bn)
+            rps_bmax = bn if rps_bmax is None else max(rps_bmax, bn)
+        dec = lg.get("decoded") or {}
+        mcall = dec.get("method_call") or "unknown"
+        ev_name = mcall.split("(")[0] if "(" in mcall else mcall
+        rps_events[ev_name] += 1
+        params = {p.get("name"): p.get("value") for p in (dec.get("parameters") or [])}
+        if ev_name == "EncryptedNote":
+            rps_enc_c1_lens[hex_byte_len(params.get("ciphertextI", params.get("c1", "")))] += 1
+            rps_enc_c2_lens[hex_byte_len(params.get("ciphertextII", params.get("c2", "")))] += 1
+        if ev_name in ("Offered", "Settled", "Reclaimed", "Edited") and ev_name not in rps_samples:
+            rps_samples[ev_name] = {
+                "tx_hash": lg.get("transaction_hash"),
+                "block_number": bn,
+                "method_call": mcall,
+                "param_names": list(params.keys()),
+            }
+
+    # Check top-level plaintext ERC-20 transfers on our sampled Settled & Reclaimed txs
+    for ev_k, sample in rps_samples.items():
+        tx_info = http_json(f"{API_BASE}/transactions/{sample['tx_hash']}")
+        sample["timestamp"] = tx_info.get("timestamp")
+        sample["method"] = tx_info.get("method")
+        sample["gas_used"] = int(tx_info.get("gas_used") or 0)
+        sample["plaintext_erc20_transfers"] = len(tx_info.get("token_transfers") or [])
+
+    # Census 3: EnygmaRelay method & status census (4 pages = up to 200 txs)
     relay_addr = CONTRACTS["EnygmaRelay"]
     relay_txs, relay_truncated = fetch_paginated_items(f"{API_BASE}/addresses/{relay_addr}/transactions", max_pages=4)
     relay_methods: Counter[str] = Counter()
@@ -161,30 +200,18 @@ def run_census() -> dict[str, Any]:
         if tx.get("token_transfers"):
             relay_plaintext_erc20_txs += 1
 
-    # Census 3: Both EnygmaDvp contracts complete transaction history (small total count -> exhaustive!)
-    dvp_census: dict[str, Any] = {}
-    for key in ("EnygmaDvp_verified", "EnygmaDvp_wired"):
+    # Census 4: Separate unused EnygmaDvp contracts (documented explicitly as NOT used by Enygma Public wallet)
+    separate_dvp_census: dict[str, Any] = {}
+    for key in ("EnygmaDvp_separate_dec21", "EnygmaDvp_separate_oct28"):
         addr = CONTRACTS[key]
         txs, trunc = fetch_paginated_items(f"{API_BASE}/addresses/{addr}/transactions", max_pages=6)
         m_cnt = Counter(str(tx.get("method") or "deploy/call") for tx in txs)
-        st_cnt = Counter(str(tx.get("status") or "unknown") for tx in txs)
-        dvp_census[key] = {
+        separate_dvp_census[key] = {
             "address": addr,
+            "used_by_enygma_public_wallet": False,
             "fetched_tx_count": len(txs),
             "exhaustive": not trunc,
             "methods": dict(m_cnt),
-            "statuses": dict(st_cnt),
-            "latest_tx": (
-                {
-                    "tx_hash": txs[0].get("hash"),
-                    "block_number": txs[0].get("block_number"),
-                    "timestamp": txs[0].get("timestamp"),
-                    "method": txs[0].get("method"),
-                    "status": txs[0].get("status"),
-                }
-                if txs
-                else None
-            ),
         }
 
     result = {
@@ -192,10 +219,26 @@ def run_census() -> dict[str, Any]:
             "captured_timestamp_utc": now_utc,
             "chain_id": chain_id,
             "rpc_tip_block": tip_block,
-            "maturity_scope": "TESTNET PILOT ONLY - Enygma Public on Chain 7295799 uses valueless test tokens; Groth16 circuits run on BN254 with early 2027 migration planned.",
-            "purpose": "Week 5 Track A Upgrade: Live Chain 7295799 Enygma Public & EnygmaDvp Activity Census",
+            "maturity_scope": (
+                "TESTNET PILOT ONLY - Enygma Public on Chain 7295799 uses valueless test tokens. "
+                "Per Rayls Dec 23, 2026 PQAI roadmap, Enygma on Rayls Public Chain will move from Groth16 on BN254 "
+                "to mostly hash-based post-quantum proofs (similar to a STARK) before mainnet launch (no fixed dates). "
+                "Enygma Private DvP for Rayls Sovereign runs on private network Hubs, not on Chain 7295799."
+            ),
+            "purpose": "Week 5 Track A Upgrade: Live Chain 7295799 Enygma Public & RelayedPrivateSwaps DvP Census",
         },
         "contract_counters": contract_counters,
+        "relayed_private_swaps_dvp_census": {
+            "address": rps_addr,
+            "role": "Active Enygma Public testnet wallet DvP contract (called via EnygmaRelay; triggers SharedVaultProxy CoinLocked/CoinUnlocked)",
+            "total_logs_fetched": len(rps_logs),
+            "exhaustive": not rps_truncated,
+            "block_range": {"min": rps_bmin, "max": rps_bmax},
+            "event_counts": dict(rps_events),
+            "encrypted_note_c1_lengths": {str(k): v for k, v in sorted(rps_enc_c1_lens.items())},
+            "encrypted_note_c2_lengths": {str(k): v for k, v in sorted(rps_enc_c2_lens.items())},
+            "live_lifecycle_samples": rps_samples,
+        },
         "shared_vault_logs_census": {
             "address": vault_addr,
             "sampled_logs_count": len(vault_logs),
@@ -218,19 +261,21 @@ def run_census() -> dict[str, Any]:
             "statuses": dict(relay_statuses),
             "txs_with_plaintext_erc20_transfers_in_sample": relay_plaintext_erc20_txs,
         },
-        "enygma_dvp_census": dvp_census,
+        "separate_unused_enygma_dvp_deployments": separate_dvp_census,
     }
     return result
 
 
 def recheck(path: Path) -> int:
     data = json.loads(path.read_text(encoding="utf-8"))
+    rps = data["relayed_private_swaps_dvp_census"]
     checks = [
         ("chain_id_7295799", data["metadata"]["chain_id"] == 7295799),
-        ("shared_vault_txs_gt_0", data["contract_counters"]["SharedVaultProxy"]["transactions_count"] > 0),
+        ("relayed_private_swaps_offered_gt_0", rps["event_counts"].get("Offered", 0) > 0),
+        ("relayed_private_swaps_settled_gt_0", rps["event_counts"].get("Settled", 0) > 0),
+        ("relayed_private_swaps_reclaimed_gt_0", rps["event_counts"].get("Reclaimed", 0) > 0),
         ("encrypted_notes_checked_gt_0", data["shared_vault_logs_census"]["encrypted_note_total_checked"] > 0),
         ("all_sampled_notes_1088b", data["shared_vault_logs_census"]["all_sampled_notes_match_1088_bytes"] is True),
-        ("enygma_dvp_verified_exists", data["contract_counters"]["EnygmaDvp_verified"]["is_verified"] is True),
     ]
     failed = [k for k, ok in checks if not ok]
     for k, ok in checks:
@@ -248,13 +293,13 @@ def main() -> int:
     OUT_JSON.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     print(f"Saved census to {OUT_JSON}")
     print(f"  Chain 7295799 tip: {res['metadata']['rpc_tip_block']:,}")
-    print(f"  SharedVaultProxy total txs: {res['contract_counters']['SharedVaultProxy']['transactions_count']:,}")
-    print(f"  EnygmaRelay total txs: {res['contract_counters']['EnygmaRelay']['transactions_count']:,}")
+    rps = res["relayed_private_swaps_dvp_census"]
+    print(f"  RelayedPrivateSwaps ({rps['address']}): {rps['total_logs_fetched']} logs (exhaustive={rps['exhaustive']}) | events={rps['event_counts']}")
+    print(f"  RelayedPrivateSwaps EncryptedNote c1={rps['encrypted_note_c1_lengths']} c2={rps['encrypted_note_c2_lengths']}")
+    for ev_k, s in rps["live_lifecycle_samples"].items():
+        print(f"    {ev_k}: tx={s['tx_hash']} blk={s['block_number']} gas={s['gas_used']:,} erc20_xfrs={s['plaintext_erc20_transfers']}")
     sv = res["shared_vault_logs_census"]
-    print(f"  Sampled logs: {sv['sampled_logs_count']} | EncryptedNotes checked: {sv['encrypted_note_total_checked']} | 1,088B matches: {sv['encrypted_note_1088_fips203_matches']}")
-    print(f"  EncryptedNote c2 lengths: {sv['encrypted_note_ciphertextII_lengths']}")
-    for k, v in res["enygma_dvp_census"].items():
-        print(f"  {k}: {v['fetched_tx_count']} txs (exhaustive={v['exhaustive']}) | methods={v['methods']}")
+    print(f"  SharedVaultProxy logs: {sv['sampled_logs_count']} | EncryptedNotes: {sv['encrypted_note_1088_fips203_matches']}/{sv['encrypted_note_total_checked']} = 1,088B | events={sv['event_counts']}")
     return recheck(OUT_JSON)
 
 
