@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "captured_timestamp_utc": "2026-12-24T08:36:40.375932+00:00",
+    "chain_id": 7295799,
+    "rpc_tip_block": 30028827,
+    "maturity_scope": "TESTNET PILOT ONLY - Enygma Public on Chain 7295799 uses valueless test tokens; Groth16 circuits run on BN254 with early 2027 migration planned.",
+    "purpose": "Week 5 Track A Upgrade: Live Chain 7295799 Enygma Public & EnygmaDvp Activity Census"
+  },
+  "contract_counters": {
+    "SharedVaultProxy": {
+      "address": "0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2",
+      "is_verified": true,
+      "name": "SharedVaultProxy",
+      "transactions_count": 90,
+      "token_transfers_count": 1187,
+      "gas_usage_count": "113706276",
+      "validations_count": 0
+    },
+    "EnygmaRelay": {
+      "address": "0x57029f958917C80Db8cce0ab02d380fE9778B6c3",
+      "is_verified": true,
+      "name": "EnygmaRelay",
+      "transactions_count": 1188,
+      "token_transfers_count": 1011,
+      "gas_usage_count": "2335580385",
+      "validations_count": 0
+    },
+    "EnygmaDvp_verified": {
+      "address": "0xF8B11Cdf9bC48F3308baf2CA8B2e812b8F5c8fD6",
+      "is_verified": true,
+      "name": "EnygmaDvp",
+      "transactions_count": 15,
+      "token_transfers_count": 0,
+      "gas_usage_count": "10237891",
+      "validations_count": 0
+    },
+    "EnygmaDvp_wired": {
+      "address": "0x7eC57A8F97B636a4B54633df826b2A4311018996",
+      "is_verified": true,
+      "name": "EnygmaDvp",
+      "transactions_count": 12,
+      "token_transfers_count": 0,
+      "gas_usage_count": "7259037",
+      "validations_count": 0
+    }
+  },
+  "shared_vault_logs_census": {
+    "address": "0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2",
+    "sampled_logs_count": 300,
+    "more_pages_available": true,
+    "block_range": {
+      "min": 29700670,
+      "max": 30007073
+    },
+    "event_counts": {
+      "EncryptedNote": 71,
+      "Commitment": 111,
+      "FeePaidOut": 27,
+      "Nullifier": 63,
+      "CoinUnlocked": 11,
+      "CoinLocked": 11,
+      "PaidOut": 3,
+      "PartialWithdrawal": 3
+    },
+    "encrypted_note_ciphertextI_lengths": {
+      "1088": 71
+    },
+    "encrypted_note_ciphertextII_lengths": {
+      "108": 71
+    },
+    "encrypted_note_total_checked": 71,
+    "encrypted_note_1088_fips203_matches": 71,
+    "all_sampled_notes_match_1088_bytes": true,
+    "recent_samples": [
+      {
+        "tx_hash": "0x17cb839b85d36c75954efffeb20d86732a90f22cba0b653f60eb092681508f57",
+        "block_number": 30007073,
+        "vault_id": "2",
+        "ciphertextI_bytes": 1088,
+        "ciphertextII_bytes": 108
+      },
+      {
+        "tx_hash": "0x674c7f578c6879d24e11e0fb0f5e42a8def3cdc6f80e2ffb781b49c3c12f3b36",
+        "block_number": 29963334,
+        "vault_id": "2",
+        "ciphertextI_bytes": 1088,
+        "ciphertextII_bytes": 108
+      },
+      {
+        "tx_hash": "0x674c7f578c6879d24e11e0fb0f5e42a8def3cdc6f80e2ffb781b49c3c12f3b36",
+        "block_number": 29963334,
+        "vault_id": "2",
+        "ciphertextI_bytes": 1088,
+        "ciphertextII_bytes": 108
+      },
+      {
+        "tx_hash": "0x674c7f578c6879d24e11e0fb0f5e42a8def3cdc6f80e2ffb781b49c3c12f3b36",
+        "block_number": 29963334,
+        "vault_id": "2",
+        "ciphertextI_bytes": 1088,
+        "ciphertextII_bytes": 108
+      },
+      {
+        "tx_hash": "0xf20c4c159869914e58ef5b01ac1d5041d9cb72c5f6ab32c158742866b322e194",
+        "block_number": 29963310,
+        "vault_id": "2",
+        "ciphertextI_bytes": 1088,
+        "ciphertextII_bytes": 108
+      }
+    ],
+    "scope_limit": "Sampling recent SharedVaultProxy logs proves uniform 1,088-byte ML-KEM-768 ciphertext emission across live testnet activity, not independent decryption of third-party users' keys."
+  },
+  "enygma_relay_census": {
+    "address": "0x57029f958917C80Db8cce0ab02d380fE9778B6c3",
+    "sampled_tx_count": 200,
+    "more_pages_available": true,
+    "methods": {
+      "relay": 176,
+      "forward": 24
+    },
+    "statuses": {
+      "ok": 200
+    },
+    "txs_with_plaintext_erc20_transfers_in_sample": 0
+  },
+  "enygma_dvp_census": {
+    "EnygmaDvp_verified": {
+      "address": "0xF8B11Cdf9bC48F3308baf2CA8B2e812b8F5c8fD6",
+      "fetched_tx_count": 16,
+      "exhaustive": true,
+      "methods": {
+        "renounceRole": 2,
+        "grantRole": 2,
+        "registerVault": 3,
+        "registerNewVerificationKey": 7,
+        "initializeDvp": 1,
+        "deploy/call": 1
+      },
+      "statuses": {
+        "ok": 16
+      },
+      "latest_tx": {
+        "tx_hash": "0x5cfdca9f985860b23c19eff6021501397379b74e37f889f99f56b487a41928b2",
+        "block_number": 29600073,
+        "timestamp": "2026-12-21T15:21:30.000000Z",
+        "method": "renounceRole",
+        "status": "ok"
+      }
+    },
+    "EnygmaDvp_wired": {
+      "address": "0x7eC57A8F97B636a4B54633df826b2A4311018996",
+      "fetched_tx_count": 13,
+      "exhaustive": true,
+      "methods": {
+        "renounceRole": 2,
+        "grantRole": 2,
+        "registerVault": 2,
+        "registerNewVerificationKey": 5,
+        "initializeDvp": 1,
+        "deploy/call": 1
+      },
+      "statuses": {
+        "ok": 13
+      },
+      "latest_tx": {
+        "tx_hash": "0x39544677b18d06dcd6448471eba856a61925c0d46a0213667bd1c5d51bf6b010",
+        "block_number": 21380549,
+        "timestamp": "2026-10-28T16:12:24.000000Z",
+        "method": "renounceRole",
+        "status": "ok"
+      }
+    }
+  }
+}

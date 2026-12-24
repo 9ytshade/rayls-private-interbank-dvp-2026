@@ -1,0 +1,87 @@
+{
+  "generated_at_utc": "2026-12-24T08:39:06.572137+00:00",
+  "go_version": "go version go1.27.4 linux/amd64",
+  "upstream_repository": "https://github.com/raylsnetwork/Enygma",
+  "pinned_commit_sha": "a9b06c00cc4076b035c2d9afd5e2ca70b7eae194",
+  "tested_upstream_package": "github.com/raylsnetwork/enygma_retail_payments/src/core/auditor",
+  "scope_disclaimer": "Local cryptographic verification importing Rayls' unmodified upstream Go auditor package (crypto/mlkem NIST FIPS 203 + HKDF-SHA256 + AES-256-GCM with AAD=mlKemCt) using freshly generated keys. Proves the documented ML-KEM-768 wire format (1,088B + 108B) and outsider rejection locally; does not decrypt live third-party testnet users' keys and is not a third-party security audit.",
+  "summary": {
+    "total_passed": 6,
+    "total_failed": 0,
+    "all_passed": true
+  },
+  "tests": [
+    {
+      "name": "TestTrackC_01_AuditorEscrowRoundTrip",
+      "status": "PASS",
+      "duration": "0.00s",
+      "metrics": {
+        "audit_aes_ct_bytes": 92,
+        "elapsed_us": 1981,
+        "encaps_key_bytes": 1184,
+        "exact_seed_match": true,
+        "mlkem_ciphertext_bytes": 1088,
+        "view_seed_bytes": 64
+      }
+    },
+    {
+      "name": "TestTrackC_02_OutsiderBankCCannotRecoverViewKey",
+      "status": "PASS",
+      "duration": "0.00s",
+      "metrics": {
+        "elapsed_us": 1764,
+        "error": "decrypt view key: cipher: message authentication failed",
+        "outsider_rejected": true
+      }
+    },
+    {
+      "name": "TestTrackC_03_CiphertextBitFlipAndSwapBlockedByAAD",
+      "status": "PASS",
+      "duration": "0.00s",
+      "metrics": {
+        "bit_flip_error": "decrypt view key: cipher: message authentication failed",
+        "bit_flip_rejected": true,
+        "capsule_swap_error": "decrypt view key: cipher: message authentication failed",
+        "capsule_swap_rejected": true,
+        "elapsed_us": 1508
+      }
+    },
+    {
+      "name": "TestTrackC_04_BilateralDvPNoteWireFormat1088Plus108",
+      "status": "PASS",
+      "duration": "0.00s",
+      "metrics": {
+        "ciphertextII_bytes": 108,
+        "ciphertextI_bytes": 1088,
+        "elapsed_us": 699,
+        "matches_live_7295799_1088_108": true,
+        "plaintext_bytes": 80
+      }
+    },
+    {
+      "name": "TestTrackC_05_CounterpartyAndAuditorDecrypt_OutsiderBlocked",
+      "status": "PASS",
+      "duration": "0.00s",
+      "metrics": {
+        "auditor_decrypted_amount": 2500000,
+        "auditor_decrypted_bond_id": 101,
+        "bank_b_decrypted_amount": 2500000,
+        "bank_b_decrypted_bond_id": 101,
+        "elapsed_us": 2105,
+        "outsider_bank_c_rejected": true,
+        "outsider_error": "cipher: message authentication failed"
+      }
+    },
+    {
+      "name": "TestTrackC_06_AuditorViewKeySeparateFromSpendKey",
+      "status": "PASS",
+      "duration": "0.00s",
+      "metrics": {
+        "elapsed_us": 952,
+        "read_only_custody_boundary": true,
+        "recovered_view_seed_bytes": 64,
+        "spend_key_present_in_escrow": false
+      }
+    }
+  ]
+}
