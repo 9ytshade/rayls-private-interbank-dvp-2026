@@ -1,0 +1,199 @@
+{
+  "metadata": {
+    "captured_timestamp_utc": "2026-12-24T22:03:24.428572+00:00",
+    "ethereum_rpc_endpoints": [
+      "publicnode",
+      "mevblocker"
+    ],
+    "ethereum_rpc_tips": {
+      "publicnode": 26703078,
+      "mevblocker": 26703078
+    },
+    "ethereum_shared_anchor_block": 26703076,
+    "purpose": "Dual-RPC Ethereum Mainnet ERC-7984 confidential pointer check & EIP-6093 failed-trade balance-leak probe (plus Rayls Mainnet 72957 NF01 comparison)"
+  },
+  "ethereum_erc7984_confidential_tokens": {
+    "cUSDT": {
+      "address": "0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50",
+      "sampled_holder": "0x7320830992a924e6d2f3d3e9a74fbd103e9a20ae",
+      "dual_rpc_match": true,
+      "rpcs": {
+        "publicnode": {
+          "code_bytes": 170,
+          "symbol": "cUSDT",
+          "decimals": 6,
+          "supports_erc7984_0x4958f2a4": true,
+          "plaintext_balanceOf_reverts": true,
+          "confidentialBalanceOf_handle": "0x8905718158d96e15318a18d2863fb6fd7aab1e2bf0ff00000000000000010500",
+          "handle_is_nonzero_bytes32": true
+        },
+        "mevblocker": {
+          "code_bytes": 170,
+          "symbol": "cUSDT",
+          "decimals": 6,
+          "supports_erc7984_0x4958f2a4": true,
+          "plaintext_balanceOf_reverts": true,
+          "confidentialBalanceOf_handle": "0x8905718158d96e15318a18d2863fb6fd7aab1e2bf0ff00000000000000010500",
+          "handle_is_nonzero_bytes32": true
+        }
+      }
+    },
+    "cUSDC": {
+      "address": "0xe978F22157048E5DB8E5d07971376e86671672B2",
+      "sampled_holder": "0xeb4f2067ef8bec5252495f70dd2341f614fbe29d",
+      "dual_rpc_match": true,
+      "rpcs": {
+        "publicnode": {
+          "code_bytes": 170,
+          "symbol": "cUSDC",
+          "decimals": 6,
+          "supports_erc7984_0x4958f2a4": true,
+          "plaintext_balanceOf_reverts": true,
+          "confidentialBalanceOf_handle": "0xeb5d33d5c3459caf265d1bafdeee9285a163656d59ff00000000000000010500",
+          "handle_is_nonzero_bytes32": true
+        },
+        "mevblocker": {
+          "code_bytes": 170,
+          "symbol": "cUSDC",
+          "decimals": 6,
+          "supports_erc7984_0x4958f2a4": true,
+          "plaintext_balanceOf_reverts": true,
+          "confidentialBalanceOf_handle": "0xeb5d33d5c3459caf265d1bafdeee9285a163656d59ff00000000000000010500",
+          "handle_is_nonzero_bytes32": true
+        }
+      }
+    }
+  },
+  "ethereum_eip6093_revert_probe": {
+    "RLUSD": {
+      "address": "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD",
+      "decimals": 18,
+      "sampled_holder": "0x000000000004444c5dc75cb358380d2e3de08a90",
+      "dual_rpc_balance_match": true,
+      "dual_rpc_revert_selector_match": true,
+      "rpcs": {
+        "publicnode": {
+          "ground_truth_balance_raw": "30035665088978613711347960",
+          "ground_truth_balance_formatted": "30035665.08897861371134796",
+          "attempted_transfer_raw": "30035665088978613711347961",
+          "revert_error_message": "execution reverted",
+          "parsed_revert": {
+            "selector": "0xe450d38c",
+            "type": "EIP6093_ERC20InsufficientBalance",
+            "leaks_exact_balance": true,
+            "decoded_sender": "0x000000000004444c5dc75cb358380d2e3de08a90",
+            "decoded_balance_raw": "30035665088978613711347960",
+            "decoded_needed_raw": "30035665088978613711347961"
+          },
+          "revert_leaks_exact_ground_truth_balance": true
+        },
+        "mevblocker": {
+          "ground_truth_balance_raw": "30035665088978613711347960",
+          "ground_truth_balance_formatted": "30035665.08897861371134796",
+          "attempted_transfer_raw": "30035665088978613711347961",
+          "revert_error_message": "execution reverted",
+          "parsed_revert": {
+            "selector": "0xe450d38c",
+            "type": "EIP6093_ERC20InsufficientBalance",
+            "leaks_exact_balance": true,
+            "decoded_sender": "0x000000000004444c5dc75cb358380d2e3de08a90",
+            "decoded_balance_raw": "30035665088978613711347960",
+            "decoded_needed_raw": "30035665088978613711347961"
+          },
+          "revert_leaks_exact_ground_truth_balance": true
+        }
+      }
+    },
+    "BUIDL": {
+      "address": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+      "decimals": 6,
+      "sampled_holder": "0x77021d475e36b3ab1921a0e3a8380f069d3263de",
+      "dual_rpc_balance_match": true,
+      "dual_rpc_revert_selector_match": true,
+      "rpcs": {
+        "publicnode": {
+          "ground_truth_balance_raw": "1171400000",
+          "ground_truth_balance_formatted": "1171.4",
+          "attempted_transfer_raw": "1171400001",
+          "revert_error_message": "execution reverted: Not enough tokens",
+          "parsed_revert": {
+            "selector": "0x08c379a0",
+            "type": "Error_string",
+            "leaks_exact_balance": false,
+            "revert_string": "Not enough tokens"
+          },
+          "revert_leaks_exact_ground_truth_balance": false
+        },
+        "mevblocker": {
+          "ground_truth_balance_raw": "1171400000",
+          "ground_truth_balance_formatted": "1171.4",
+          "attempted_transfer_raw": "1171400001",
+          "revert_error_message": "execution reverted: Not enough tokens",
+          "parsed_revert": {
+            "selector": "0x08c379a0",
+            "type": "Error_string",
+            "leaks_exact_balance": false,
+            "revert_string": "Not enough tokens"
+          },
+          "revert_leaks_exact_ground_truth_balance": false
+        }
+      }
+    },
+    "USDY": {
+      "address": "0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
+      "decimals": 18,
+      "sampled_holder": "0x8c97d1566ed686249b6e818e664ace873ccfe442",
+      "dual_rpc_balance_match": true,
+      "dual_rpc_revert_selector_match": true,
+      "rpcs": {
+        "publicnode": {
+          "ground_truth_balance_raw": "415023424222086143",
+          "ground_truth_balance_formatted": "0.415023424222086143",
+          "attempted_transfer_raw": "415023424222086144",
+          "revert_error_message": "execution reverted: ERC20: transfer amount exceeds balance",
+          "parsed_revert": {
+            "selector": "0x08c379a0",
+            "type": "Error_string",
+            "leaks_exact_balance": false,
+            "revert_string": "ERC20: transfer amount exceeds balance"
+          },
+          "revert_leaks_exact_ground_truth_balance": false
+        },
+        "mevblocker": {
+          "ground_truth_balance_raw": "415023424222086143",
+          "ground_truth_balance_formatted": "0.415023424222086143",
+          "attempted_transfer_raw": "415023424222086144",
+          "revert_error_message": "execution reverted: ERC20: transfer amount exceeds balance",
+          "parsed_revert": {
+            "selector": "0x08c379a0",
+            "type": "Error_string",
+            "leaks_exact_balance": false,
+            "revert_string": "ERC20: transfer amount exceeds balance"
+          },
+          "revert_leaks_exact_ground_truth_balance": false
+        }
+      }
+    }
+  },
+  "rayls_public_chain_nf01_revert_probe": {
+    "chain_id": 72957,
+    "rpc_block": 17139346,
+    "contract": "0x36f480c489F4cF6AAcF91C7605504a840060e376",
+    "decimals": 6,
+    "sampled_holder": "0x9B170C46e8f8B9E7706abca1045828dE45619e10",
+    "ground_truth_balance_raw": "10000000000000",
+    "ground_truth_balance_formatted": "10000000",
+    "attempted_transfer_raw": "10000000000001",
+    "revert_error_message": "execution reverted",
+    "parsed_revert": {
+      "selector": "0xc92a080d",
+      "type": "CompliantERC20_InsufficientUnfrozenBalance",
+      "leaks_exact_balance": false,
+      "leaks_unfrozen_available_balance": true,
+      "decoded_sender": "0x9b170c46e8f8b9e7706abca1045828de45619e10",
+      "decoded_available_unfrozen_raw": "0",
+      "decoded_needed_raw": "10000000000001"
+    },
+    "revert_leaks_exact_ground_truth_balance": false
+  }
+}

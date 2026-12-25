@@ -16,7 +16,12 @@
   - **`SharedVaultProxy` (`0x9C5A...06c2` -> impl `0x9374...d3f0`, `22,703`B):** `300` most recent logs sampled -> `73/73` (`100%`) `EncryptedNote` emit `1,088B + 108B` alongside `113` `Commitment`, `60` `Nullifier`, `25` `FeePaidOut`, `12` `CoinLocked`, `11` `CoinUnlocked`, `3` `PaidOut`, and `3` `PartialWithdrawal`.
   - **Baseline shielded `transferV2` & `EncryptedNote` (Dec 22):** `EncryptedNote` tx `0xcf7a...c9d5` (`1,088B + 108B`) and `transferV2` tx `0x5771...cbd4` (`token_transfers: null`, `fhe_operations_count: 0`, `10` Groth16 signals, `1,230,740` gas / `0.05907552 USDr`).
   - **Separate unused `EnygmaDvp` deployments:** `0xF8B1...8fD6` (Dec 21, `16` setup/role txs) and `0x7eC5...8996` (Oct 28, `13` setup/role txs) belong to separate deployments not used by the Enygma Public testnet wallet.
-  - **PQAI roadmap scope (Dec 23, 2026):** Enygma on Rayls Public Chain replaces Groth16 on BN254 with mostly hash-based post-quantum proofs (similar to a STARK, ~130-150 KB) before mainnet launch (no fixed dates).
+  - **Live Multi-Chain EIP-6093 Revert Leak & ERC-7984 Encrypted Pointer Probe (Dec 24, [`indirect_leaks_and_erc7984.json`](indirect_leaks_and_erc7984.json), `12/12` recheck PASS):**
+  - **Ethereum Mainnet Dual-RPC (`PublicNode` + `MEVBlocker`, shared anchor block `26,703,076`):**
+    - Live ERC-7984 `cUSDT` (`0xAe02...0c50`, holder `0x7320...20ae`) and `cUSDC` (`0xe978...72B2`, holder `0xeb4f...e29d`) confirm `supportsInterface(0x4958f2a4) = true`, revert on plaintext `balanceOf()`, and return identical non-zero `bytes32` handles across both RPCs (`0x8905...0500` and `0xeb5d...0500`).
+    - Simulating an oversized `transfer` on live `RLUSD` (`0x8292...17eD`, holder `0x0000...8a90`) reverts with **EIP-6093** `ERC20InsufficientBalance` (`0xe450d38c`), decoding the holder's exact `30,035,665.08897861371134796` RLUSD balance directly out of the revert bytes across both RPCs. By contrast, `BUIDL` (`"Not enough tokens"`) and `USDY` (`"ERC20: transfer amount exceeds balance"`) revert with `Error(string)` (`0x08c379a0`) without embedding the balance figure.
+  - **Rayls Public Chain (`72957`, block `17,139,346`):** Simulating an oversized transfer on TokenOne `NF01` (`0x36f4...e376`, holder `0x9B17...9e10` holding `10,000,000`) reverts with `CompliantERC20` custom error `0xc92a080d` (`InsufficientUnfrozenBalance`), returning `available = 0` unfrozen units rather than hiding account state.
+- **PQAI roadmap scope (Dec 23, 2026):** Enygma on Rayls Public Chain replaces Groth16 on BN254 with mostly hash-based post-quantum proofs (similar to a STARK, ~130-150 KB) before mainnet launch (no fixed dates).
 
 ## Track B Summary (134/134 Local Foundry Checks Passed, 0 Failed, 0 Skipped)
 
@@ -46,6 +51,8 @@ Executed in WSL Ubuntu (`go1.27.4`) directly importing Rayls' unmodified upstrea
 ```bash
 python3 evidence/verify_private_dvp_telemetry.py --recheck
 python3 evidence/enygma_testnet_census_7295799.py --recheck
+python3 evidence/verify_indirect_leaks_and_erc7984.py --recheck
+python3 evidence/verify_bundle_ci.py
 python3 evidence/run_track_b_private_dvp.py
 python3 evidence/run_track_c_mlkem_proof.py
 cd evidence && sha256sum -c CHECKSUMS.sha256
