@@ -1,79 +1,75 @@
 1
-00:00:00,880 --> 00:00:06,160
+00:00:00,750 --> 00:00:06,190
 How can two banks settle tokenized assets on-chain without revealing their balances to each other?
 
 2
-00:00:06,160 --> 00:00:09,560
-Public ERC-20 transfers expose every reserve.
+00:00:06,190 --> 00:00:11,900
+Keep each bank's ledger behind its firewall and settle swaps atomically on a Private Network Hub, as Rayls does.
 
 3
-00:00:09,560 --> 00:00:13,200
-In bilateral swaps, banks share trade terms, not total balances.
+00:00:12,640 --> 00:00:18,850
+Public ERC-20 supplies, balances, and transfer logs are readable, while swaps only need trade terms.
 
 4
-00:00:14,120 --> 00:00:16,160
-Institutions use six models.
+00:00:18,850 --> 00:00:20,480
+Six alternatives exist.
 
 5
-00:00:16,160 --> 00:00:18,760
-Canton partitions Daml views by stakeholder.
+00:00:20,480 --> 00:00:22,310
+Canton uses Daml stakeholder views.
 
 6
-00:00:18,760 --> 00:00:21,800
+00:00:22,740 --> 00:00:25,650
 Besu with Paladin runs sidecar privacy domains.
 
 7
-00:00:21,800 --> 00:00:25,320
-ZKsync Prividium gates Validium RPCs with Ethereum proofs.
+00:00:25,650 --> 00:00:28,480
+ZKsync Prividium gates Validium RPCs.
 
 8
-00:00:25,760 --> 00:00:29,680
+00:00:28,480 --> 00:00:31,630
 Zama uses FHE under draft ERC-7984.
 
 9
-00:00:29,680 --> 00:00:34,840
-Aztec uses non-EVM Noir notes, and Chainlink runs hardware enclaves.
+00:00:32,270 --> 00:00:37,160
+Aztec uses non-EVM Noir notes, and Chainlink runs TEE enclaves.
 
 10
-00:00:34,840 --> 00:00:37,200
+00:00:37,160 --> 00:00:40,190
 Rayls uses modular EVM without FHE.
 
 11
-00:00:37,960 --> 00:00:41,000
-Each bank keeps Rayls Sovereign behind its firewall.
+00:00:40,190 --> 00:00:44,460
+Banks keep Rayls Sovereign behind firewalls, deposit into Hub vaults, clear atomic
 
 12
-00:00:41,000 --> 00:00:45,480
-Cross-bank cash uses Baby Jubjub Pedersen commitments, and atomic swaps clear in
+00:00:44,460 --> 00:00:48,460
+Pedersen and Poseidon UTXO swaps with ML-KEM-768, then withdraw.
 
 13
-00:00:45,480 --> 00:00:48,800
-Poseidon UTXO vaults with ML-KEM-768 encryption.
-
-14
-00:00:49,620 --> 00:00:52,660
+00:00:49,200 --> 00:00:52,350
 Privacy stays shielded from the public, not from the auditor.
 
-15
-00:00:52,660 --> 00:00:55,740
+14
+00:00:52,350 --> 00:00:55,260
 Check docs.rayls.com for view-key scope.
 
+15
+00:00:55,260 --> 00:01:00,620
+On Chain 7295799, where Enygma Public is currently a testnet pilot, live logs emit
+
 16
-00:00:55,940 --> 00:01:01,820
-On Chain 7295799, where Enygma Public is currently a testnet pilot, live logs
+00:01:00,620 --> 00:01:05,200
+1,088-byte ML-KEM-768 ciphertexts with zero plaintext transfers.
 
 17
-00:01:01,820 --> 00:01:08,660
-emit 1,088-byte ML-KEM-768 ciphertexts with zero plaintext transfers,
+00:01:05,710 --> 00:01:10,600
+Rayls' roadmap moves Enygma on the Public Chain to hash-based proofs before mainnet, with no fixed dates.
 
 18
-00:01:08,660 --> 00:01:11,460
-ahead of hash-based post-quantum proofs before mainnet.
-
-19
-00:01:12,100 --> 00:01:14,780
+00:01:10,600 --> 00:01:13,010
 Locally, 134 Foundry tests passed.
 
-20
-00:01:14,780 --> 00:01:16,060
-Use the Medium and GitHub links below.
+19
+00:01:13,010 --> 00:01:14,550
+Full answer and evidence are in the description.
