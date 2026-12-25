@@ -30,13 +30,17 @@ I compare Rayls with six other designs below. I checked the design against offic
 
 ---
 
-## Why blocking `balanceOf()` alone fails & how Rayls Enygma Sovereign settles private DvP
+## Why blocking `balanceOf()` alone fails: indirect balance disclosure
 
 Even if an RPC proxy blocks `balanceOf()`, the Final [EIP-6093](https://eips.ethereum.org/EIPS/eip-6093) standard (`ERC20InsufficientBalance`, `0xe450d38c`) intentionally returns the sender's balance inside failed-trade revert data (demonstrated below on public Ethereum `RLUSD`, whose balances are already public by design). Similarly, just-in-time single-bank minting on a shared Hub or clustered swap timeouts can disclose sizing or liquidity stress.
 
+---
+
+## How Rayls Enygma Sovereign settles private DvP
+
 Rayls keeps intra-bank accounts on each bank's firewall-hosted, gasless Rayls Sovereign chain ([High-Level Architecture](https://docs.rayls.com/docs/rayls-high-level-architecture?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=9ytshade)) and coordinates cross-bank settlement on the Private Network Hub via two cryptographic state models ([How Enygma Works](https://docs.rayls.com/docs/how-enygma-works?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=9ytshade); [Cryptographic Foundations](https://docs.rayls.com/docs/cryptographic-foundations-of-enygma?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=9ytshade)):
 
-1. Cross-Bank Cash (`EnygmaV1.sol`): Account-based Baby Jubjub Pedersen commitments (`C = v*G + r*H`). `getBalanceFinalised(chainId)` returns curve point `(x, y)`. On the Hub, cash moves as commitment updates across `k = 2..6` banks; [Rayls I (ePrint 2025/1639)](https://eprint.iacr.org/2025/1639) records up to 1,000 client transfers per block via double batching, and [Rayls II (ePrint 2025/1638)](https://eprint.iacr.org/2025/1638) (cited on [Enygma Sovereign](https://www.rayls.com/products/enygma-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=9ytshade)) reports a 408 ms transfer proof benchmark.
+1. Cross-Bank Cash (`EnygmaV1.sol`): Account-based Baby Jubjub Pedersen commitments (`C = v*G + r*H`). `getBalanceFinalised(chainId)` returns curve point `(x, y)`. On the Hub, cash moves as commitment updates across `k = 2..6` banks; [Rayls I (ePrint 2025/1639)](https://eprint.iacr.org/2025/1639) records up to 1,000 client transfers per block via double batching, and [Rayls II (ePrint 2025/1638)](https://eprint.iacr.org/2025/1638) (cited on [Enygma Sovereign](https://www.rayls.com/products/enygma-sovereign?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=9ytshade)) reports a 408 ms transfer proof benchmark under their tested conditions.
 2. Atomic DvP Vaults (`Dvp.sol` + CoinVaults): Poseidon-commitment UTXO coins (`C = H(pk_spend, salt, amount, token_id)`) in Merkle trees spent via nullifiers. `initiateSwap` locks the initiator's input nullifier with a 5h-14d validity window (2-day default), a pre-committed `revertCommitment`, and swap terms encrypted via post-quantum ML-KEM-768 (FIPS 203) + HKDF-SHA3-256 (Enygma Sovereign; Enygma Public uses HKDF-SHA256 in its separate implementation per [How Enygma Public Works](https://docs.rayls.com/docs/how-enygma-public-works?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=9ytshade)) + AES-256-GCM. `completeSwap` settles both legs atomically in one Hub transaction; if a swap stalls, either side can cancel through its token contract (`cancelSwap`) or let timeout trigger `expireSwap`, replacing the initiator's locked coin with its pre-committed coin ([Enygma Private DvP Docs](https://docs.rayls.com/docs/enygma-private-dvp?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=9ytshade)).
 
 In the current Private Network release, Enygma Private DvP stops at these boundaries:
