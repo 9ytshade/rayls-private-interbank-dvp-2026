@@ -6,6 +6,8 @@ Two banks can settle tokenized assets on-chain without revealing their full bala
 
 I compare Rayls with six other designs below. I checked the design against official docs, dual-RPC live reads on Ethereum and Rayls, and local Solidity and Go tests. Scripts, raw JSON outputs, SHA-256 checksums, and GitHub Actions verification live in [`evidence/`](evidence/README.md): Dec 22 dual-RPC supply reads, Dec 24 Ethereum EIP-6093 revert-data and ERC-7984 handle probes, Dec 24 Chain 7295799 `RelayedPrivateSwaps` census (`93 - 48 - 10 = 35` open/unreclaimed, 2 `Edited`, 420/420 `EncryptedNote` at 1,088B + 108B), 134/134 local Foundry checks (`ed886388`), and 6/6 local Go `crypto/mlkem` checks (`a9b06c00`).
 
+> Read the full editorial edition on Medium: **https://9ytshade.medium.com/how-can-two-banks-settle-tokenized-assets-on-chain-without-revealing-their-balances-to-each-other-aabf4cfa31b1**
+
 ![Cover summary of seven private interbank DvP architectures, live Ethereum and Rayls reads, 134 Foundry checks, and 6 Go ML-KEM-768 checks](assets/cover.png)
 
 > **Video Walkthrough & Preview:**  
