@@ -9,8 +9,8 @@ I compare Rayls with six other designs below. I checked the design against offic
 ![Cover summary of seven private interbank DvP architectures, live Ethereum and Rayls reads, 134 Foundry checks, and 6 Go ML-KEM-768 checks](assets/cover.png)
 
 > **Video Walkthrough & Preview:**  
-> ![Animated preview of the 76-second private interbank DvP explainer video](assets/preview.gif)  
-> Full mobile-first video explainer: [`assets/walkthrough.mp4`](assets/walkthrough.mp4) | Captions: [`assets/walkthrough.srt`](assets/walkthrough.srt)
+> ![Animated preview of the 1:17 private interbank DvP explainer video](assets/preview.gif)  
+> Full 1:17 (77.6s) mobile-first video explainer: [`assets/walkthrough.mp4`](assets/walkthrough.mp4) | Captions: [`assets/walkthrough.srt`](assets/walkthrough.srt)
 
 ---
 
